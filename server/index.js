@@ -19,15 +19,21 @@ async function startServer() {
       type Todo {
         id: ID!
         title: String!
-        completed: Boolean
+        completed: Boolean!
+        user: User
       }
-        type user{
+      type User{
         id: ID!
+        name: String!
+        email:String!
+        phone: String!
+        completed: Boolean!
         }
   
       type Query {
         getTodos: [Todo]
-        getUsers:[user]
+        getAllUsers:[User]
+        getUser(id:ID!): User
       }
     `,
 
@@ -38,12 +44,17 @@ async function startServer() {
           const response = await axios.get(
             "https://jsonplaceholder.typicode.com/todos"
           );
-          return response.data;co
-          
+          return response.data;
         },
-        getUsers: async () => {
+        getAllUsers: async () => {
           const response = await axios.get(
             "https://jsonplaceholder.typicode.com/users"
+          );
+          return response.data;
+        },
+        getUser: async (parent, { id }) => {
+          const response = await axios.get(
+            `https://jsonplaceholder.typicode.com/users/${id}`
           );
           return response.data;
         },
