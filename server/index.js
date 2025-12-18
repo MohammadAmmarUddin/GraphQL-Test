@@ -39,6 +39,14 @@ async function startServer() {
 
     // step 2:  create resolvers = it execute query
     resolvers: {
+      Todo: {
+        user: async (Todo) =>
+          (
+            await axios.get(
+              `https://jsonplaceholder.typicode.com/users/${Todo.userId}`
+            )
+          ).data,
+      },
       Query: {
         getTodos: async () => {
           const response = await axios.get(
